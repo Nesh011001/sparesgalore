@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from rest_framework import viewsets
-from .models import Product, Category, Order
-from .serializers import ProductSerializer, CategorySerializer, OrderSerializer
+from .models import Product, Category, Order, cart
+from .serializers import ProductSerializer, CategorySerializer, OrderSerializer, CartSerializer
 from rest_framework import filters
 # Create your views here.
 
@@ -30,3 +30,6 @@ class orderviewset(viewsets.ModelViewSet):
     queryset = Order.objects.all()
     serializer_class = OrderSerializer
 
+class cartviewset(viewsets.ModelViewSet):
+    queryset = cart.objects.all()
+    serializer_class = CartSerializer

@@ -22,5 +22,5 @@ class OrderSerializer(serializers.ModelSerializer):
 
 class CartSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Cart
+        model = cart
         fields = '__all__'
