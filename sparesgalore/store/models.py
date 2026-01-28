@@ -46,5 +46,16 @@ class cart(models.Model):
     Product = models.ForeignKey(Product, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=1)
 
+    def add_to_cart(self):
+        self.save()
+
+    def remove_from_cart(self):
+        self.delete()
+
+    def update_quantity(self, new_quantity):
+        self.quantity = new_quantity
+        self.save()
+
+
     def __str__(self):
         return f"{self.quantity} x {self.Product.name} for {self.customer.first_name}"

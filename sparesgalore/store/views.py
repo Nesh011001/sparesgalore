@@ -4,15 +4,22 @@ from .models import Product, Category, Order
 from .serializers import ProductSerializer, CategorySerializer, OrderSerializer
 from rest_framework import filters
 # Create your views here.
+
 def home(request):
     return render(request, 'store/home.html')
 
 class productviewset(viewsets.ModelViewSet):
-    queryset = Product.objects.all()
     serializer_class = ProductSerializer
     filter_backends = [filters.SearchFilter,filters.OrderingFilter]
     search_fields = ['name', 'description']
     ordering_fields = ['price', 'name']
+
+    def get_queryset(self):
+        queryset = Product.objects.all().order_by('id')
+        category = self.request.query_params.get('category')
+        if category:
+            queryset = queryset.filter(category__name__iexact=category)
+        return queryset
 
 
 class categoryviewset(viewsets.ModelViewSet):
@@ -22,3 +29,4 @@ class categoryviewset(viewsets.ModelViewSet):
 class orderviewset(viewsets.ModelViewSet):
     queryset = Order.objects.all()
     serializer_class = OrderSerializer
+
