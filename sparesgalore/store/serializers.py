@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Product, Category, Order, cart
+from .models import Product, Category, Order
 
 class ProductSerializer(serializers.ModelSerializer):
     image = serializers.ImageField(allow_empty_file=True, use_url=True)
@@ -18,9 +18,4 @@ class CategorySerializer(serializers.ModelSerializer):
 class OrderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
-        fields = '__all__'
-
-class CartSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = cart
         fields = '__all__'
